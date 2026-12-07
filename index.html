@@ -134,7 +134,34 @@
   #lb.on{display:flex}
   #lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 
-  @media (max-width:820px){
+  .print-only{display:none}
+
+  /* 인쇄·PDF: A4 가로, 섹션·프로젝트마다 새 페이지 */
+  @media print{
+    @page{size:A4 landscape;margin:12mm 14mm}
+    :root{--bg:#ffffff}
+    html{zoom:.64}
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav,#lb,.theme{display:none !important}
+    .wrap{max-width:1300px}
+    .cover{padding:150px 0 0;break-after:page}
+    .cover h1{font-size:54px}
+    section{border-top:0;padding:0;break-before:page}
+    h2{margin-bottom:28px}
+    .proj{border-top:0;padding:0;break-before:page}
+    .proj:first-of-type{break-before:auto}
+    .psr{margin:24px 0 16px}
+    .psr > div,.visual,.slot,.o-card,.nums div,.research > div{break-inside:avoid}
+    .slot.wide{aspect-ratio:auto;height:470px;background:#fff}
+    .shots .slot{aspect-ratio:auto;height:190px;background:#fff}
+    .slot.wide img,.shots .slot img{object-fit:contain}
+    .proj .slot figcaption{display:none}
+    .o-card video{display:none}
+    .print-only{display:block}
+    footer{border-top:0;padding:28px 0 0}
+  }
+
+  @media screen and (max-width:820px){
     .cover{padding:72px 0 64px}
     section{padding:64px 0}
     .resume{grid-template-columns:1fr;row-gap:10px}
@@ -428,7 +455,7 @@
       </div>
     </div>
     <div class="o-card">
-      <figure class="slot"><video src="media/p5-main.mp4" poster="media/p5-poster.jpg" controls muted loop playsinline preload="metadata"></video><div class="ph">media/p5-main.mp4</div></figure>
+      <figure class="slot"><video src="media/p5-main.mp4" poster="media/p5-poster.jpg" controls muted loop playsinline preload="metadata"></video><img class="print-only" src="media/p5-poster.jpg" alt="공정 3D 시뮬레이션 화면"><div class="ph">media/p5-main.mp4</div></figure>
       <div class="o-body">
         <h3>공정 3D 시뮬레이션</h3>
         <p>글로만 전하던 공정 교육을 정상·비정상 시나리오 3D 애니메이션으로 만들었습니다.</p>
