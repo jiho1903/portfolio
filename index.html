@@ -43,8 +43,9 @@
   /* 표지 */
   .cover{padding:120px 0 96px}
   .eyebrow{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.02em}
-  .cover h1{font-size:clamp(30px,5.2vw,50px);line-height:1.32;letter-spacing:-.035em;font-weight:800;margin:18px 0 28px}
-  .cover h1 em{font-style:normal;color:var(--accent)}
+  .cover h1{font-size:clamp(44px,8vw,88px);line-height:1.15;letter-spacing:-.045em;font-weight:800;margin:0 0 30px}
+  .cover .tagline{font-size:clamp(24px,3.6vw,38px);line-height:1.4;letter-spacing:-.035em;font-weight:800;margin:0 0 28px}
+  .cover .tagline em{font-style:normal;color:var(--accent)}
   .keys{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
   .keys li{font-size:15px;color:var(--sub);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
   .who{margin-top:48px;font-size:15px;color:var(--muted)}
@@ -60,6 +61,7 @@
   .resume dt{font-size:14px;font-weight:700;color:var(--muted);padding-top:3px}
   .resume dd{margin:0}
   .resume .row-title{font-weight:700}
+  .resume .row-date{font-weight:400;color:var(--muted);margin-left:10px;font-size:15px}
   .resume .row-sub{color:var(--sub);font-size:15px}
   .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .nums div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -145,8 +147,10 @@
     nav,#lb,.theme{display:none !important}
     .wrap{max-width:1300px}
     .cover{padding:150px 0 0;break-after:page}
-    .cover h1{font-size:54px}
+    .cover h1{font-size:96px}
+    .cover .tagline{font-size:44px}
     section{border-top:0;padding:0;break-before:page}
+    #research{break-before:auto;margin-top:56px}
     h2{margin-bottom:28px}
     .proj{border-top:0;padding:0;break-before:page}
     .proj:first-of-type{break-before:auto}
@@ -182,7 +186,7 @@
   <span class="name">이지호</span>
   <a href="#resume">이력</a>
   <a href="#projects">프로젝트</a>
-  <a href="#others">그 밖의 작업</a>
+  <a href="#others">AI 활용 사례</a>
   <a href="#research">연구</a>
   <span class="sp"></span>
   <button class="theme" id="themeBtn" type="button">테마</button>
@@ -192,7 +196,8 @@
 
 <!-- ════════ 표지 ════════ -->
 <header class="cover">
-  <h1>현장의 이상을 <em>데이터로 분석</em>하고,<br><em>정확한 해결안</em>을 도출합니다</h1>
+  <h1>이지호 포트폴리오</h1>
+  <p class="tagline">현장의 이상을 <em>데이터로 분석</em>하고,<br><em>정확한 해결안</em>을 도출합니다</p>
   <ul class="keys">
     <li>현장 실측</li>
     <li>데이터로 원인 규명</li>
@@ -208,7 +213,7 @@
   <dl class="resume">
     <dt>경력</dt>
     <dd>
-      <div class="row-title">(주)듀링 · 전장생산팀</div>
+      <div class="row-title">(주)듀링 · 전장생산팀<span class="row-date">2026.07 ~ 현재 · 정규직</span></div>
       <div class="row-sub">자동차 엔진·제동 부품 조립 라인의 공정 개선, C/T 표준화, 검사 데이터 관리</div>
     </dd>
 
@@ -221,9 +226,9 @@
     <dt>핵심 성과</dt>
     <dd>
       <div class="nums">
-        <div><b>+8%</b><span>라인 종합효율(OEE)<br>1개월 유지</span></div>
-        <div><b>+32%</b><span>UPH<br>최대 580개</span></div>
-        <div><b>28→5.2%</b><span>코일 압착 공정<br>핀 불량률</span></div>
+        <div><b>+10%</b><span>라인 종합효율(OEE)<br>기존 대비 · 1개월 유지</span></div>
+        <div><b>약 35%</b><span>UPH 향상<br>최대 613개</span></div>
+        <div><b>30→4.9%</b><span>코일 압착 공정<br>핀 불량률</span></div>
         <div><b>−1초</b><span>신규 라인 C/T<br>기준 UPH +5%</span></div>
       </div>
     </dd>
@@ -234,7 +239,7 @@
     </dd>
 
     <dt>도구</dt>
-    <dd><p class="tools">Excel · Python 데이터 분석 / Flask · DuckDB 웹 대시보드 / 4M · L.O.B · Cpk / AI 협업 (Claude)</p></dd>
+    <dd><p class="tools">Excel / Python(Flask) 웹 대시보드 / 4M · L.O.B / AI 협업 (Claude, Claude Code)</p></dd>
   </dl>
 </section>
 
@@ -249,33 +254,33 @@
       <div class="p-num">01</div>
       <div>
         <p class="p-kicker">자동차 엔진 부품 라인 · 4M 개선</p>
-        <h3>전산에 안 잡히던 비가동을 찾아내<br>라인 종합효율을 8% 올렸습니다</h3>
-        <ul class="meta"><li>2026.07–10 (4개월)</li><li>팀 프로젝트 · 기여 60%</li><li>현장 실측 · 원인 분석 · 파라미터 조정 · 재교육</li></ul>
+        <h3>전산에 안 잡히던 비가동을 찾아내<br>라인 종합효율을 기존 대비 10% 올렸습니다</h3>
+        <ul class="meta"><li>팀 프로젝트 · 기여 60%</li><li>현장 실측 · 원인 분석 · 파라미터 조정 · 재교육</li></ul>
       </div>
     </div>
     <div class="psr">
       <div>
         <h4>문제</h4>
-        <p>설비 종합효율(OEE)이 목표보다 <b>계속 약 6% 낮았습니다.</b></p>
+        <p>설비 종합효율(OEE)이 목표 효율보다 <b>지속적으로 약 5% 낮았습니다.</b></p>
         <p>그런데 전산 기록에는 원인이 없었습니다.</p>
       </div>
       <div>
         <h4>한 일</h4>
         <p>현장에서 <b>10분 미만의 짧은 비가동</b>을 직접 추적해 원인 4가지를 찾았습니다.</p>
-        <p>불량의 64.3%는 offset 오차로 생긴 <b>가성불량</b>이었습니다.</p>
+        <p>전체 불량의 67.6%가 특정 성능 검사 항목에 집중됐고, 다수가 offset 오차로 생긴 <b>가성불량</b>이었습니다.</p>
         <p>설비 파라미터를 조정하고, 마스터 재교육과 표준서로 offset 편차를 잡았습니다.</p>
       </div>
       <div class="res">
         <h4>결과</h4>
-        <span class="big">OEE +8%</span><span class="cap">1개월 유지</span>
-        <span class="big">UPH +32%</span><span class="cap">최대 580개</span>
-        <span class="cap">설비 알람 85%↓ · 불량률 45%↓</span>
+        <span class="big">OEE +10%</span><span class="cap">기존 대비 · 1개월 유지</span>
+        <span class="big">UPH 약 +35%</span><span class="cap">최대 613개</span>
+        <span class="cap">설비 알람 90% 이상↓ · 불량률 50% 이상↓</span>
       </div>
     </div>
     <div class="visual">
       <h5>원인 → 조치 → 결과</h5>
       <p class="note">전산(비가동·보전 이력)에 잡히지 않던 원인을 현장에서 확인</p>
-      <svg viewBox="0 0 900 250" role="img" aria-label="비전검사기·피더 작동 오류는 파라미터 조정으로 알람 85% 감소. 파렛트 이송 지연은 벨트·스토퍼 교체 요청. 마스터링 숙련도 차이로 인한 offset 편차는 재교육과 표준서로 불량률 45% 감소.">
+      <svg viewBox="0 0 900 250" role="img" aria-label="비전검사기·피더 작동 오류는 파라미터 조정으로 알람 90% 이상 감소. 파렛트 이송 지연은 벨트·스토퍼 교체 요청. 마스터링 숙련도 차이로 인한 offset 편차는 재교육과 표준서로 불량률 50% 이상 감소.">
         <g font-size="15">
           <text x="0" y="16" class="m" font-size="13" font-weight="700">원인</text>
           <text x="330" y="16" class="m" font-size="13" font-weight="700">조치</text>
@@ -284,14 +289,14 @@
           <rect x="0" y="32" width="270" height="40" rx="10" fill="var(--accent-soft)"/><text x="18" y="58">비전검사기 작동 오류</text>
           <rect x="0" y="80" width="270" height="40" rx="10" fill="var(--accent-soft)"/><text x="18" y="106">자재 공급 피더 오류</text>
           <rect x="330" y="32" width="300" height="88" rx="10" fill="var(--bar)"/><text x="350" y="72">위치 파라미터 · 피더 진동수</text><text x="350" y="94">직접 조정</text>
-          <rect x="690" y="52" width="210" height="48" rx="10" fill="var(--good)"/><text x="712" y="82" font-weight="700" style="fill:#fff">설비 알람 85%↓</text>
+          <rect x="690" y="52" width="210" height="48" rx="10" fill="var(--good)"/><text x="712" y="82" font-weight="700" style="fill:#fff">설비 알람 90% 이상↓</text>
 
           <rect x="0" y="134" width="270" height="40" rx="10" fill="var(--accent-soft)"/><text x="18" y="160">파렛트 이송 지연</text>
           <rect x="330" y="134" width="300" height="40" rx="10" fill="var(--bar)"/><text x="350" y="160">벨트 · 스토퍼 교체 요청</text>
 
           <rect x="0" y="188" width="270" height="58" rx="10" fill="var(--accent-soft)"/><text x="18" y="212">마스터링 숙련도 차이</text><text x="18" y="234" class="m" font-size="13">→ offset 편차 · 가성불량</text>
           <rect x="330" y="188" width="300" height="58" rx="10" fill="var(--bar)"/><text x="350" y="212">작업자 재교육 ·</text><text x="350" y="234">마스터 표준서 제작·배포</text>
-          <rect x="690" y="193" width="210" height="48" rx="10" fill="var(--good)"/><text x="712" y="223" font-weight="700" style="fill:#fff">불량률 45%↓</text>
+          <rect x="690" y="193" width="210" height="48" rx="10" fill="var(--good)"/><text x="712" y="223" font-weight="700" style="fill:#fff">불량률 50% 이상↓</text>
         </g>
         <g stroke="var(--muted)" stroke-width="1.4" fill="none">
           <path d="M270 52 H300 V76 H330"/><path d="M270 100 H300 V76"/><path d="M630 76 H690"/>
@@ -314,36 +319,36 @@
     <div class="psr">
       <div>
         <h4>문제</h4>
-        <p>코일 압착 공정이 육안 판정에 의존해 <b>핀 불량률이 28%</b>였습니다.</p>
-        <p>90개 핀 × 최대 5회, 450개 데이터를 사람이 비교하기엔 무리였습니다.</p>
+        <p>코일 압착 공정이 육안 판정에 의존해 <b>핀 불량률이 30%</b>였습니다.</p>
+        <p>96개 핀 × 최대 5회, 480개 데이터를 사람이 비교하기엔 무리였습니다.</p>
       </div>
       <div>
         <h4>한 일</h4>
-        <p>판정 기준을 AI에 넣어 450개 데이터를 자동 분류했습니다. <b>3회 압착에서 96.8%</b>로 수렴했습니다.</p>
-        <p>하지만 3회는 21.5초로 <b>목표 18.5초를 넘었습니다.</b></p>
-        <p>그래서 2회(16.0초)를 대안으로 제시했고, 협의를 거쳐 현장 표준이 됐습니다.</p>
+        <p>판정 기준을 AI에 넣어 480개 데이터를 자동 분류했습니다. <b>3회 압착에서 97.6%</b>로 수렴했습니다.</p>
+        <p>하지만 3회는 21.5초로 <b>목표 18.8초를 넘었습니다.</b></p>
+        <p>그래서 2회(16.5초)를 대안으로 제시했고, 협의를 거쳐 현장 표준이 됐습니다.</p>
       </div>
       <div class="res">
         <h4>결과</h4>
-        <span class="big">28% → 5.2%</span><span class="cap">핀 불량률</span>
-        <span class="big">16.0초</span><span class="cap">목표 C/T 18.5초 준수</span>
+        <span class="big">30% → 4.9%</span><span class="cap">핀 불량률</span>
+        <span class="big">16.5초</span><span class="cap">목표 C/T 18.8초 준수</span>
       </div>
     </div>
     <div class="visual">
       <h5>압착 횟수별 사이클타임</h5>
-      <p class="note">1회 10.5초 + 추가 1회당 5.5초</p>
-      <svg viewBox="0 0 900 200" role="img" aria-label="1회 10.5초, 2회 16.0초(채택), 3회 21.5초. 목표 18.5초.">
+      <p class="note">1회 11.5초 + 추가 1회당 5초</p>
+      <svg viewBox="0 0 900 200" role="img" aria-label="1회 11.5초, 2회 16.5초(채택), 3회 21.5초. 목표 18.8초.">
         <!-- 0~24초 → x 120~860 (30.8px/초) -->
         <g font-size="15">
           <text x="0" y="40">1회</text>
-          <rect x="120" y="22" width="323" height="28" rx="6" fill="var(--bar)"/><text x="455" y="42">10.5초</text>
+          <rect x="120" y="22" width="354" height="28" rx="6" fill="var(--bar)"/><text x="486" y="42">11.5초</text>
           <text x="0" y="96" font-weight="700" style="fill:var(--accent)">2회 · 채택</text>
-          <rect x="120" y="78" width="493" height="28" rx="6" fill="var(--accent)"/><text x="625" y="98" font-weight="700" style="fill:var(--accent)">16.0초</text>
+          <rect x="120" y="78" width="508" height="28" rx="6" fill="var(--accent)"/><text x="640" y="98" font-weight="700" style="fill:var(--accent)">16.5초</text>
           <text x="0" y="152">3회</text>
           <rect x="120" y="134" width="662" height="28" rx="6" fill="var(--bar)"/><text x="794" y="154">21.5초</text>
         </g>
-        <line x1="690" y1="10" x2="690" y2="176" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/>
-        <text x="690" y="194" font-size="13" text-anchor="middle" style="fill:var(--bad)">목표 18.5초</text>
+        <line x1="699" y1="10" x2="699" y2="176" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="699" y="194" font-size="13" text-anchor="middle" style="fill:var(--bad)">목표 18.8초</text>
       </svg>
     </div>
   </article>
@@ -366,30 +371,30 @@
       </div>
       <div>
         <h4>한 일</h4>
-        <p><b>64개 공정</b>을 반복 측정하고, 파렛트 이동시간까지 반영해 실제 흐름의 C/T를 냈습니다.</p>
+        <p><b>68개 공정</b>을 반복 측정하고, 파렛트 이동시간까지 반영해 실제 흐름의 C/T를 냈습니다.</p>
         <p>라인 밸런싱 분석 결과, 최대 병목은 설비가 아니라 <b>수작업 외관검사</b>였습니다.</p>
         <p>설비 속도는 팀원과 함께 조정하고, 외관검사 지침서로 작업자 편차를 줄였습니다.</p>
       </div>
       <div class="res">
         <h4>결과</h4>
         <span class="big">C/T −1초</span><span class="cap">약 5% 단축</span>
-        <span class="big">기준 UPH +5%</span><span class="cap">일 생산 가능량 +144개</span>
+        <span class="big">기준 UPH +5%</span><span class="cap">가동 효율 85% 기준</span>
       </div>
     </div>
     <div class="visual">
       <h5>라인별 표준 C/T 확정</h5>
       <p class="note">측정 기준 → 개선 후 표준 · 가동 효율 85% 기준</p>
-      <svg viewBox="0 0 900 200" role="img" aria-label="1라인 22초에서 21초, 기준 UPH 146개. 2라인 21초에서 20초, 153개. 3라인 표준 19초, 161개.">
-        <!-- 0~23초 → x 100~744 (28px/초) -->
+      <svg viewBox="0 0 900 200" role="img" aria-label="1라인 21초에서 20초, 기준 UPH 153개. 2라인 20초에서 19초, 161개. 3라인 표준 18초, 170개.">
+        <!-- 0~22초 → x 100~760 (30px/초) -->
         <g font-size="15">
           <text x="0" y="34">1라인</text>
-          <rect x="100" y="16" width="616" height="20" rx="5" fill="var(--bar)"/><text x="728" y="32" class="m">22초</text>
-          <rect x="100" y="40" width="588" height="20" rx="5" fill="var(--accent)"/><text x="700" y="56" font-weight="700" style="fill:var(--accent)">21초 · 146개</text>
+          <rect x="100" y="16" width="630" height="20" rx="5" fill="var(--bar)"/><text x="742" y="32" class="m">21초</text>
+          <rect x="100" y="40" width="600" height="20" rx="5" fill="var(--accent)"/><text x="712" y="56" font-weight="700" style="fill:var(--accent)">20초 · 153개</text>
           <text x="0" y="102">2라인</text>
-          <rect x="100" y="84" width="588" height="20" rx="5" fill="var(--bar)"/><text x="700" y="100" class="m">21초</text>
-          <rect x="100" y="108" width="560" height="20" rx="5" fill="var(--accent)"/><text x="672" y="124" font-weight="700" style="fill:var(--accent)">20초 · 153개</text>
+          <rect x="100" y="84" width="600" height="20" rx="5" fill="var(--bar)"/><text x="712" y="100" class="m">20초</text>
+          <rect x="100" y="108" width="570" height="20" rx="5" fill="var(--accent)"/><text x="682" y="124" font-weight="700" style="fill:var(--accent)">19초 · 161개</text>
           <text x="0" y="170">3라인</text>
-          <rect x="100" y="152" width="532" height="20" rx="5" fill="var(--accent)"/><text x="644" y="168" font-weight="700" style="fill:var(--accent)">19초 · 161개</text>
+          <rect x="100" y="152" width="540" height="20" rx="5" fill="var(--accent)"/><text x="652" y="168" font-weight="700" style="fill:var(--accent)">18초 · 170개</text>
         </g>
       </svg>
       <p class="fine">회색 = 측정 기준 · 파랑 = 확정 표준 C/T · 기준 UPH. UPH·생산량은 실제 실적이 아닌 기준 생산 가능량(캐파)입니다.</p>
@@ -401,7 +406,7 @@
     <div class="p-head">
       <div class="p-num">04</div>
       <div>
-        <p class="p-kicker">자동차 제동 부품 3개 차종 · 검사 데이터</p>
+        <p class="p-kicker">자동차 제동 부품 · 검사 데이터</p>
         <h3>흩어진 검사 데이터를<br>팀이 매일 쓰는 대시보드로 모았습니다</h3>
         <ul class="meta"><li>개인 프로젝트 · 기여 100%</li><li>자발적 제안 · 직접 구현</li><li>AI 협업 (Claude Code)</li></ul>
       </div>
@@ -409,19 +414,19 @@
     <div class="psr">
       <div>
         <h4>문제</h4>
-        <p>검사 데이터가 <b>일자별 엑셀 파일로 흩어져</b> 있었습니다.</p>
+        <p>검사 데이터가 <b>일자별 텍스트 형태의 엑셀 파일로 흩어져</b> 있었습니다.</p>
         <p>불량을 확인할 때마다 원본을 직접 대조해야 했습니다.</p>
       </div>
       <div>
         <h4>한 일</h4>
         <p>Flask 기반 웹 대시보드를 직접 만들었습니다.</p>
         <p>팀원 피드백을 반복 반영해 <b>도면 기반 핀 위치 확인</b>, 검사 포인트별 상태 조회를 넣었습니다.</p>
-        <p>3개 차종, 250개 검사 포인트까지 확장했습니다.</p>
+        <p>여러 차종 사양을 지원하도록 확장했습니다.</p>
       </div>
       <div class="res">
         <h4>결과</h4>
         <span class="big">팀 공용 도구</span><span class="cap">파일 대조 → 실시간 확인으로 전환</span>
-        <span class="big">3개 차종</span><span class="cap">250개 검사 포인트</span>
+        <span class="big">여러 차종 사양</span><span class="cap">통합 지원</span>
       </div>
     </div>
     <figure class="slot wide"><img src="media/p1-main.jpg" alt="검사 현황 대시보드"><div class="ph">media/p1-main.jpg</div><figcaption>제품 A · 검사 포인트별 NG율을 색으로 표시 (도면은 흐림 처리)</figcaption></figure>
@@ -435,15 +440,15 @@
 
 <!-- ════════ 그 밖의 작업 ════════ -->
 <section id="others">
-  <p class="label">More</p>
-  <h2>그 밖의 작업</h2>
+  <p class="label">AI Use Cases</p>
+  <h2>AI를 활용한 사례</h2>
   <div class="others">
     <div class="o-card">
       <figure class="slot"><img src="media/p7-main.jpg" alt="작업자 일일 배치도"><div class="ph">media/p7-main.jpg</div></figure>
       <div class="o-body">
         <h3>작업자 일일 배치도</h3>
         <p>매일 공유하던 인원 배치를 여러 관리자가 함께 고치는 웹 배치판으로 만들었습니다.</p>
-        <p class="o-meta">18개 라인 · 10초 자동 동기화 · 서버 비용 0원</p>
+        <p class="o-meta">여러 관리자 공동 수정 · 자동 동기화</p>
       </div>
     </div>
     <div class="o-card">
@@ -476,8 +481,8 @@
       <p>오류 로그를 통계로만 보지 않고, 시간대·조도·그림자 같은 환경 변수로 나눠 추적했습니다. 특정 조도에서 경계면 인식이 왜곡되는 패턴을 찾아 재학습 전처리에 반영했습니다.</p>
     </div>
     <div class="nums">
-      <div><b>1.8만 건</b><span>영상 데이터 로그</span></div>
-      <div><b>5,000+</b><span>오류 로그<br>직접 전수조사</span></div>
+      <div><b>약 2만 건</b><span>영상 데이터 로그</span></div>
+      <div><b>5,400여 건</b><span>오류 로그<br>직접 전수조사</span></div>
     </div>
   </div>
 </section>
@@ -487,7 +492,6 @@
 <footer><div class="wrap">
   <p><strong>이지호</strong> · <a href="mailto:jiho9506@gmail.com">jiho9506@gmail.com</a></p>
   <p>제품·고객 정보는 보안상 일반화했고, 도면과 설비 세부는 가리거나 제외했습니다.</p>
-  <p class="disclaimer">※ 보안상의 이유로 이 포트폴리오의 수치는 실제 수치가 아닌 임의 수치입니다.</p>
 </div></footer>
 
 <div id="lb" role="dialog" aria-label="이미지 크게 보기"><img alt=""></div>
